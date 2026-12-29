@@ -31,12 +31,14 @@ final class MigrationParser
             $up = $class->getMethod('up');
             if ($up) {
                 yield from $this->walk($up->stmts ?? []);
+
                 return;
             }
         }
 
         if ($classes || ! str_contains($source, '<?php')) {
             yield new MigrationOperation('unknown', 'missing up()', '?', [], [], 1);
+
             return;
         }
 
@@ -56,6 +58,7 @@ final class MigrationParser
             }
             if ($node instanceof Expr\MethodCall || $node instanceof Expr\StaticCall) {
                 yield from $this->chain($node, $variable, $table, $creating, $connection);
+
                 continue;
             }
             foreach ($node->getSubNodeNames() as $key) {
@@ -80,6 +83,7 @@ final class MigrationParser
         $first = array_shift($calls);
         if ($kind === 'unknown') {
             yield new MigrationOperation('unknown', 'custom migration call', $table, [], [], $first->getStartLine());
+
             return;
         }
         if (in_array($kind, ['Schema', 'DB'], true) && $this->name($first) === 'connection' && $calls) {
@@ -88,6 +92,7 @@ final class MigrationParser
         }
         if ($first->isFirstClassCallable()) {
             yield new MigrationOperation('unknown', 'callable', $table, [], [], $first->getStartLine());
+
             return;
         }
         $method = $this->name($first);
@@ -106,6 +111,7 @@ final class MigrationParser
             } else {
                 yield new MigrationOperation('unknown', $method, $table, [], [], $line);
             }
+
             return;
         }
 
@@ -121,6 +127,7 @@ final class MigrationParser
                     if ($callback instanceof Expr\Closure || $callback instanceof Expr\ArrowFunction) {
                         $var = $callback->params[0]->var->name ?? null;
                         yield from $this->walk($callback->getStmts(), $var, $table, $method === 'create', $connection);
+
                         return;
                     }
                 }

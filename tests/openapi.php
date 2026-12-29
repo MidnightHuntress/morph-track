@@ -78,7 +78,7 @@ foreach (['oneOf', 'anyOf', 'allOf'] as $keyword) {
     $variants = [['type' => 'string'], ['type' => 'integer']];
     $a = apiSchema([$keyword => $variants]);
     $b = apiSchema([$keyword => array_reverse($variants)]);
-    check(!(new OpenApiDiff)->compare($a, $b)['warnings'], "$keyword reordering");
+    check(! (new OpenApiDiff)->compare($a, $b)['warnings'], "$keyword reordering");
     expectRisk($a, apiSchema([$keyword => [['type' => 'string']]]), 'warnings', "changed $keyword");
 }
 

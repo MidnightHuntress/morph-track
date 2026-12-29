@@ -63,7 +63,7 @@ class ProcessUsagesRoutes implements PipelineStepContract
             $class = class_basename($namespace);
 
             if (
-                preg_match('/\b'.preg_quote("use ".$namespace, '/').'\b/', $fullFile) &&
+                preg_match('/\b'.preg_quote('use '.$namespace, '/').'\b/', $fullFile) &&
                 preg_match('/\b'.preg_quote($class, '/').'\b/', $body)
             ) {
                 $method = $route->methods()[0];

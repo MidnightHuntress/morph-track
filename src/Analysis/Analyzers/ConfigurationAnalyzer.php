@@ -19,6 +19,7 @@ final class ConfigurationAnalyzer implements Analyzer
             $prefix = str_replace('/', '.', substr($path, 7, -4));
             if (! $new) {
                 $result->breaking[] = "$path removed configuration namespace $prefix";
+
                 continue;
             }
             foreach (['base' => $old, 'target' => $new] as $side => $file) {

@@ -28,6 +28,7 @@ final class DatabaseAnalyzer implements Analyzer
             }
             if ($status === 'D') {
                 $result->warnings[] = "Deleted migration $path may prevent rollback or fresh installs";
+
                 continue;
             }
             if ($status === 'M') {

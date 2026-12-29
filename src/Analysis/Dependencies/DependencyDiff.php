@@ -29,6 +29,7 @@ final class DependencyDiff
             if (isset($base[$this->lock])) {
                 $this->result->warnings[] = "$this->lock removed, resolved versions are no longer pinned";
             }
+
             return;
         }
         $locked = $target[$this->lock];
@@ -112,6 +113,7 @@ final class DependencyDiff
             }
             if (! $prior) {
                 $this->result->added[] = "$label added $version";
+
                 continue;
             }
             if ($prior['dev'] !== $package['dev']) {
@@ -156,6 +158,7 @@ final class DependencyDiff
             }
             if (! $package) {
                 $this->result->warnings[] = "$this->lock no direct entry for $name, verify provider or workspace";
+
                 continue;
             }
             if ($package['dev'] && $entry['scope'] === 'runtime') {

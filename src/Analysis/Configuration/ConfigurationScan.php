@@ -15,11 +15,14 @@ final class ConfigurationScan
 
     /** @var array<string, array{0: ?ConfigFile, 1: ?ConfigFile}> */
     public array $files = [];
+
     public array $changed = [];
 
     /** Resolved ASTs for changed application files only, shared by the runtime analyzers. */
     public array $syntax = [];
+
     public ?EnvironmentTemplate $before = null;
+
     public ?EnvironmentTemplate $after = null;
 
     public function __construct(Comparison $comparison, array $changes)

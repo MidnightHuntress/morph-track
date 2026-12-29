@@ -2,26 +2,29 @@
 
 namespace OM\MorphTrack\Core\Service\DocsSupport\Scramble;
 
+use Dedoc\Scramble\Generator;
+use Dedoc\Scramble\Scramble;
+
 class ScrambleWrapper
 {
     public static function get(): ?array
     {
-        if (! class_exists(\Dedoc\Scramble\Generator::class)) {
+        if (! class_exists(Generator::class)) {
             return null;
         }
 
-        $class = app(\Dedoc\Scramble\Generator::class);
+        $class = app(Generator::class);
 
         return self::make($class);
     }
 
     public static function make($scrambleGenerator): ?array
     {
-        if (! class_exists(\Dedoc\Scramble\Scramble::class)) {
+        if (! class_exists(Scramble::class)) {
             return null;
         }
 
-        $config = \Dedoc\Scramble\Scramble::getGeneratorConfig('default');
+        $config = Scramble::getGeneratorConfig('default');
 
         return $scrambleGenerator($config);
     }

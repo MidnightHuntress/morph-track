@@ -54,6 +54,7 @@ final class EventsAnalyzer extends RuntimeAnalyzer
                         foreach ($prop->default->items as $item) {
                             if ($prop->name->name === 'subscribe') {
                                 $this->binding($snapshot, $path, null, $item->value);
+
                                 continue;
                             }
                             if ($item->value instanceof Expr\Array_) {

@@ -1,6 +1,9 @@
 <?php
 
 use OM\MorphTrack\Analysis\Analyzers;
+use OM\MorphTrack\Endpoints\Services\Formatters\FlatVerboseFormatter;
+use OM\MorphTrack\Endpoints\Services\Formatters\GroupByPrefixFormatter;
+use OM\MorphTrack\Endpoints\Services\Formatters\TableMarkdownFormatter;
 
 return [
     // Use false to disable a check or register an Analyzer class under a new name.
@@ -39,13 +42,13 @@ return [
                     '[WEB]' => 'api/web',
                     '[ADM]' => 'api/admin',
                 ],
-                'resolver' => \OM\MorphTrack\Endpoints\Services\Formatters\GroupByPrefixFormatter::class,
+                'resolver' => GroupByPrefixFormatter::class,
             ],
             'flat_verbose' => [
-                'resolver' => \OM\MorphTrack\Endpoints\Services\Formatters\FlatVerboseFormatter::class,
+                'resolver' => FlatVerboseFormatter::class,
             ],
             'table_markdown' => [
-                'resolver' => \OM\MorphTrack\Endpoints\Services\Formatters\TableMarkdownFormatter::class,
+                'resolver' => TableMarkdownFormatter::class,
             ],
         ],
     ],

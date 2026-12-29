@@ -2,9 +2,12 @@
 
 namespace OM\MorphTrack;
 
+use Dedoc\Scramble\Scramble;
+
 class DocsConfig
 {
     public bool|string $useDocs;
+
     public ?string $swaggerApiFileUrl;
 
     public function __construct(public bool $includeNs = false)
@@ -15,7 +18,7 @@ class DocsConfig
 
     public function useScramble(): bool
     {
-        return $this->useDocs == 'scramble' && class_exists(\Dedoc\Scramble\Scramble::class);
+        return $this->useDocs == 'scramble' && class_exists(Scramble::class);
     }
 
     public function useSwagger(): bool

@@ -5,9 +5,9 @@ namespace OM\MorphTrack\Analysis;
 final class AnalysisResult
 {
     /**
-     * @param list<string> $warnings
-     * @param list<string> $breaking
-     * @param list<string> $added
+     * @param  list<string>  $warnings
+     * @param  list<string>  $breaking
+     * @param  list<string>  $added
      */
     public function __construct(
         public array $warnings = [],

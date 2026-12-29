@@ -11,12 +11,19 @@ use PhpParser\NodeFinder;
 final class ConfigFile
 {
     public array $keys = [];
+
     public array $references = [];
+
     public array $workerSettings = [];
+
     public array $diagnostics = [];
+
     public bool $dynamicEnv = false;
+
     public bool $valid = true;
+
     public bool $parseFailed = false;
+
     public bool $partial = false;
 
     public function inspect(array $nodes, bool $config): void
@@ -31,6 +38,7 @@ final class ConfigFile
             $ref = $this->reference($call);
             if ($ref === null) {
                 $this->dynamicEnv = true;
+
                 continue;
             }
             $this->references[$ref['key']][] = ['line' => $call->getStartLine(), 'required' => $ref['required']];
@@ -42,6 +50,7 @@ final class ConfigFile
         if (count($returns) !== 1 || ! $returns[0]->expr instanceof Expr\Array_) {
             $this->diagnostics[] = 'Cannot statically resolve the returned configuration array';
             $this->valid = false;
+
             return;
         }
         $this->flatten($returns[0]->expr, '');
@@ -54,6 +63,7 @@ final class ConfigFile
                 || ! preg_match('/^[a-zA-Z0-9_.:-]+$/D', $item->key->value)) {
                 $this->diagnostics[] = 'Dynamic or non-string configuration key at line '.$item->getStartLine();
                 $this->partial = true;
+
                 continue;
             }
             $key = $prefix.$item->key->value;

@@ -42,6 +42,7 @@ final class RuntimeSnapshot
             foreach ($before as $index => $record) {
                 if (! isset($after[$index])) {
                     $result->breaking[] = $record['label'].' removed';
+
                     continue;
                 }
                 $this->changes($record['fields'], $after[$index]['fields'], $after[$index]['label'], $result);

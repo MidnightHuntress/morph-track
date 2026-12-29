@@ -8,6 +8,7 @@ use Symfony\Component\Process\Process;
 final class Comparison
 {
     public string $base;
+
     public string $target;
 
     public function __construct(string $from, string $to)

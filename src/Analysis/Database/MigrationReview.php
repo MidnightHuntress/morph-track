@@ -10,8 +10,10 @@ final class MigrationReview
     private array $columns = [];
 
     private const INDEXES = ['index', 'unique', 'primary', 'fullText', 'spatialIndex', 'foreign', 'constrained'];
+
     private const DROP_KEYS = ['dropIndex', 'dropUnique', 'dropPrimary', 'dropFullText', 'dropSpatialIndex',
         'dropForeign', 'renameIndex'];
+
     private const TYPES = [
         'id', 'increments', 'bigIncrements', 'foreignId', 'foreignUuid', 'foreignUlid', 'uuid', 'ulid',
         'string', 'char', 'text', 'tinyText', 'mediumText', 'longText', 'binary', 'json', 'jsonb', 'boolean',
@@ -83,10 +85,12 @@ final class MigrationReview
             }
             unset($this->columns[$table][$field]);
             $result->breaking[] = "$subject.$field rename column to $next";
+
             return;
         }
         if (in_array($method, self::DROP_KEYS, true)) {
             $result->warnings[] = "$subject $method may affect integrity, query plans or locks";
+
             return;
         }
         if (str_starts_with($method, 'drop')) {
@@ -97,6 +101,7 @@ final class MigrationReview
                 unset($this->columns[$table][$column]);
                 $result->breaking[] = "$subject.$column destructive $method";
             }
+
             return;
         }
         if ($op->kind === 'alter') {
@@ -113,6 +118,7 @@ final class MigrationReview
             } else {
                 $result->warnings[] = "$subject review blueprint operation $method";
             }
+
             return;
         }
         $previous = $this->columns[$table][$field] ?? null;
@@ -154,12 +160,14 @@ final class MigrationReview
         $filtered = array_filter(array_keys($op->modifiers), fn ($key) => str_starts_with($key, 'where'));
         if ($method === 'truncate' || ($method === 'delete' && $table !== '?' && ! $filtered && empty($op->modifiers['delete']))) {
             $result->breaking[] = "$where $table destructive $method";
+
             return;
         }
 
         $sql = $op->args['query'] ?? $op->args[0] ?? null;
         if ($table === '?' && is_string($sql) && $this->destructiveSql($sql)) {
             $result->breaking[] = "$where potentially destructive SQL";
+
             return;
         }
         $result->warnings[] = "$where review DB::$method for data changes and locks";

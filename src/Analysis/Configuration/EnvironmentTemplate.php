@@ -8,7 +8,9 @@ use Dotenv\Parser\Parser;
 final class EnvironmentTemplate
 {
     public array $entries = [];
+
     public array $duplicates = [];
+
     public bool $valid = true;
 
     public function __construct(string $source)
@@ -18,6 +20,7 @@ final class EnvironmentTemplate
         } catch (InvalidFileException) {
             // The exception can include the original line, including credentials.
             $this->valid = false;
+
             return;
         }
 
@@ -25,6 +28,7 @@ final class EnvironmentTemplate
             $name = $entry->getName();
             if (! preg_match('/^[a-zA-Z_][a-zA-Z0-9_.]*$/D', $name)) {
                 $this->valid = false;
+
                 return;
             }
             if (isset($this->entries[$name])) {

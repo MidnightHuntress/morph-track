@@ -10,6 +10,7 @@ final class DependencyFiles
     public const MANIFESTS = ['composer.json' => 'composer.lock', 'package.json' => 'package-lock.json'];
 
     private const COMPOSER = ['require' => 'runtime', 'require-dev' => 'dev'];
+
     private const NPM = [
         'dependencies' => 'runtime', 'devDependencies' => 'dev',
         'optionalDependencies' => 'optional', 'peerDependencies' => 'peer', 'engines' => 'engine',
@@ -114,6 +115,7 @@ final class DependencyFiles
                     $this->validateName($name);
                     if (! empty($entry->link)) {
                         $provided[$name] = true;
+
                         continue;
                     }
                     $packages[$name] = $this->locked($entry, $entry->dev ?? false);

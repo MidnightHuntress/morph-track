@@ -1,15 +1,15 @@
 <?php
 
 use Illuminate\Config\Repository;
-use Illuminate\Foundation\Application;
 use Illuminate\Filesystem\Filesystem;
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Translation\FileLoader;
 use Illuminate\Translation\Translator;
 use OM\MorphTrack\Analysis\AnalysisContext;
 use OM\MorphTrack\Analysis\AnalysisResult;
-use OM\MorphTrack\Analysis\Analyzer;
 use OM\MorphTrack\Analysis\AnalyzeCommand;
+use OM\MorphTrack\Analysis\Analyzer;
 use OM\MorphTrack\AnalyzeEndpointServiceProvider;
 use OM\MorphTrack\Core\Git\Comparison;
 use OM\MorphTrack\Endpoints\Console\Command\CheckApiCommand;

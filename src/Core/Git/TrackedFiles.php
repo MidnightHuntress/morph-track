@@ -18,6 +18,7 @@ final class TrackedFiles
                 $files[$match[2]] = $match[1];
             }
         }
+
         return $files;
     }
 

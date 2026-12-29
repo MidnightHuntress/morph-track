@@ -28,6 +28,7 @@ final class QueuesAnalyzer extends RuntimeAnalyzer
             [$old, $new] = $scan->files[$path];
             if (! $new) {
                 $result->breaking[] = "$path worker configuration removed";
+
                 continue;
             }
             if (! $new->valid || $new->partial || $old?->valid === false || $old?->partial) {

@@ -3,6 +3,7 @@
 use OM\MorphTrack\Analysis\AnalysisResult;
 use OM\MorphTrack\Analysis\Database\MigrationParser;
 use OM\MorphTrack\Analysis\Database\MigrationReview;
+use Symfony\Component\Console\Tester\CommandTester;
 
 function migrationSource(string $up, string $down = ''): string
 {
@@ -102,7 +103,7 @@ $ignored = migrationCheck(<<<'CODE'
 // Schema::drop('ignored');
 $text = 'DB::table("items")->truncate()';
 /* $table->dropColumn('ignored'); */
-CODE, '','Schema::drop("users");');
+CODE, '', 'Schema::drop("users");');
 check(! $ignored->messages(), 'comments, string literals and down before up ignored');
 $renames = $create.'Schema::rename("users", "accounts");'
     .'Schema::table("accounts", fn ($a) => $a->renameColumn("name", "handle"));';
@@ -125,7 +126,7 @@ migrationRisk(tableCall('$t->customField("value");'), 'warnings', 'review bluepr
 migrationRisk(tableCall('$t->timestamps();'), 'added', 'add timestamps');
 migrationRisk(tableCall('$t->string("x")->nullable()->first();'), 'warnings', 'positioning');
 
-function databaseGitTests(Symfony\Component\Console\Tester\CommandTester $combined): void
+function databaseGitTests(CommandTester $combined): void
 {
     $dir = 'database/migrations/';
     $create = migrationSource(tableCall('$t->string("label", 190);', 'create'));

@@ -12,6 +12,7 @@ final class OpenApiDiff
         foreach ($old as $name => $operation) {
             if (! isset($new[$name])) {
                 $diff->breaking[] = "$name removed";
+
                 continue;
             }
             $target = $new[$name];
@@ -42,6 +43,7 @@ final class OpenApiDiff
                     } else {
                         $diff->warnings[] = "$name removed HTTP $code";
                     }
+
                     continue;
                 }
                 $next = $target['responses'][$code];

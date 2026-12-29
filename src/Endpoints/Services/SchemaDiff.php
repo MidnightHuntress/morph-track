@@ -5,6 +5,7 @@ namespace OM\MorphTrack\Endpoints\Services;
 final class SchemaDiff
 {
     public array $breaking = [];
+
     public array $warnings = [];
 
     public function compare(array $old, array $new, string $path, bool $response): void
@@ -44,6 +45,7 @@ final class SchemaDiff
                 } else {
                     $this->warnings[] = "$path.$field removed from request schema";
                 }
+
                 continue;
             }
             $this->compare($property, $to[$field], "$path.$field", $response);

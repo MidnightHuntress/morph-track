@@ -1,5 +1,6 @@
 <?php
 
+use OM\MorphTrack\Analysis\Analyzers\SchedulerAnalyzer;
 use Symfony\Component\Console\Tester\CommandTester;
 
 function runtimeCheck(array $report, string $level, string $fragment): void
@@ -320,7 +321,7 @@ SRC;
         && str_contains($combined->getDisplay(), 'handleOrder changed'), 'discovered handler implementation');
     config(['morph_track_config.analyzers.scheduler' => false]);
     rejects(fn () => $combined->execute(['--from' => $revision, '--only' => ['scheduler']]), 'Unknown or disabled analyzer: scheduler');
-    config(['morph_track_config.analyzers.scheduler' => OM\MorphTrack\Analysis\Analyzers\SchedulerAnalyzer::class]);
+    config(['morph_track_config.analyzers.scheduler' => SchedulerAnalyzer::class]);
 }
 
 function dynamicWorkerTests(CommandTester $combined): void
