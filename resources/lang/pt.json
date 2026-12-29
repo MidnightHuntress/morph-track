@@ -1,0 +1,22 @@
+{
+    "analyze-endpoints::field_added": "campos adicionados: :fields",
+    "analyze-endpoints::field_removed": "campos removidos: :fields",
+    "analyze-endpoints::field_changed": "formato alterado",
+    "analyze-endpoints::field_new": "novo",
+    "analyze-endpoints::no_changes": "sem alterações",
+    "analyze-endpoints::rule_added": "regras adicionadas - :fields",
+    "analyze-endpoints::no_changes_detected": "✅ Nenhuma alteração detectada. Todos os endpoints estão atualizados ✨",
+    "analyze-endpoints::changes_detected": "🔁 Alterações nos endpoints detectadas :",
+    "analyze-endpoints::column_method": "Método",
+    "analyze-endpoints::column_uri": "URI",
+    "analyze-endpoints::column_type": "Tipo",
+    "analyze-endpoints::column_status": "Status",
+    "analyze-endpoints::column_class": "Classe/Recurso",
+    "generate-instruction::git_failed": "❌ Não foi possível obter o git diff",
+    "generate-instruction::start": "Gerando instruções...",
+    "generate-instruction::no_instruction": "- [ ] Nada a fazer 🎉",
+    "generate-instruction::instructions_header": "🚀 Instruções",
+    "generate-instruction::command": "- [ ] Comandos:",
+    "generate-instruction::migrate": "- [ ] Migrações:",
+    "generate-instruction::seeder": "- [ ] Seeders:"
+}

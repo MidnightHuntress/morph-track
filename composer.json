@@ -1,0 +1,43 @@
+{
+  "name": "om/morph-track",
+  "description": "Track and document changes in Laravel API endpoints, migrations, seeders, and Artisan commands. Automatically generate structured, readable change instructions",
+  "keywords": [
+    "laravel",
+    "api",
+    "endpoints",
+    "migrations",
+    "seeders",
+    "artisan",
+    "changelog",
+    "laravel package",
+    "code changes",
+    "diff tool",
+    "developer tools"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0",
+    "laravel/framework": ">=9.0",
+    "symfony/yaml": "^6.4",
+    "nikic/php-parser": "^5.4",
+    "composer/semver": "^3.4",
+    "vlucas/phpdotenv": "^5.4.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "OM\\MorphTrack\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "OM\\MorphTrack\\AnalyzeEndpointServiceProvider"
+      ],
+      "aliases": {
+        "MarkdownTranslator": "OM\\MorphTrack\\MarkdownTranslator\\Facades\\MarkdownTranslator"
+      }
+    }
+  },
+  "version": "1.0.0"
+}
